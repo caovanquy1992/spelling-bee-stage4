@@ -25,7 +25,7 @@
   h2 { color: #1F4E79; font-size: 20px; margin: 0 0 8px; }
   .card { border: 2px solid #D6E2EF; border-radius: 14px; padding: 14px; margin: 12px 0; }
   .label { display: block; font-size: 15px; color: #555; margin-bottom: 6px; }
-  .sets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   button {
     font: inherit; cursor: pointer; border-radius: 12px; border: 2px solid #1F4E79;
     background: #fff; color: #1F4E79; min-height: 52px; padding: 10px 16px;
@@ -33,9 +33,9 @@
   }
   button:disabled { opacity: .4; cursor: default; }
   button.primary { background: #1F4E79; color: #fff; }
-  button.set { flex: 1 1 28%; font-size: 18px; }
+  button.set { font-size: 15px; padding: 8px 4px; min-height: 46px; white-space: nowrap; }
   button.set.on { background: #1F4E79; color: #fff; }
-  button.tricky { flex: 1 1 100%; }
+  button.tricky { grid-column: 1 / -1; font-size: 16px; }
   .modes { display: flex; gap: 8px; margin-top: 10px; }
   .modes button { flex: 1 1 50%; }
   .modes button.on { background: #1F4E79; color: #fff; }
@@ -78,6 +78,11 @@
   .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 8px; flex-wrap: wrap; }
   .footer button { min-height: 44px; font-size: 15px; border-color: #9FB3C8; color: #555; }
   .footer .brand { color: #777; font-size: 14px; }
+  .wordpic {
+    display: block; width: 100%; max-width: 300px; max-height: 170px; aspect-ratio: 16 / 10;
+    object-fit: cover; margin: 6px auto 8px; border-radius: 12px;
+    border: 2px solid #D6E2EF; background: #F4F8FC;
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -89,7 +94,7 @@
       <div class="brand-name">Mister Quý English Classes</div>
     </div>
     <h1>Stage 4 Spelling Bee Practice</h1>
-    <p class="sub">50 words across Sets A–E for winter-break practice.</p>
+    <p class="sub">100 words across Sets A–J for winter-break practice.</p>
   </header>
 
   <div class="card">
@@ -105,6 +110,7 @@
   <div class="card" id="studyCard">
     <h2 id="studyTitle">Study</h2>
     <p class="count" id="studyCount"></p>
+    <img class="wordpic" id="studyPic" alt="" hidden>
     <div class="bigword" id="studyWord"></div>
     <p class="sentence" id="studySentence"></p>
     <button type="button" class="primary listen" id="studyListen">Listen</button>
@@ -120,6 +126,7 @@
   <div class="card" id="practiceCard" hidden>
     <h2 id="practiceTitle">Practice</h2>
     <p class="count" id="practiceCount"></p>
+    <img class="wordpic" id="practicePic" alt="" hidden>
     <p class="sentence" style="text-align:left">Press Listen, then spell the word.</p>
     <button type="button" class="primary listen" id="practiceListen">Listen</button>
 
@@ -172,38 +179,128 @@
 
   var SETS = {
     A: [
-      ["brave", "The brave firefighter saved the cat."], ["loyal", "My dog is loyal and stays by my side."], ["planet", "The Earth is a planet."],
-      ["stopped", "The bus stopped at the school."], ["shouted", "Tom shouted, \"Look out!\""], ["stayed", "We stayed at a campsite by the lake."],
-      ["boots", "The superhero wears big boots."], ["mask", "She put on a mask for the party."], ["cape", "The superhero has a red cape."],
-      ["title", "The title of the story is The Secret Cave."]
+      ["brave","The brave firefighter saved the cat."],
+      ["loyal","My dog is loyal and stays by my side."],
+      ["planet","The Earth is a planet."],
+      ["stopped","The bus stopped at the school."],
+      ["shouted","Tom shouted, \"Look out!\""],
+      ["stayed","We stayed at a campsite by the lake."],
+      ["boots","The superhero wears big boots."],
+      ["mask","She put on a mask for the party."],
+      ["cape","The superhero has a red cape."],
+      ["title","The title of the story is The Secret Cave."]
     ],
     B: [
-      ["carried", "She carried a heavy bag."], ["studied", "I studied English last night."], ["grabbed", "The boy grabbed the rope."],
-      ["whispered", "\"Be quiet,\" whispered Mum."], ["crunchy", "The carrots are crunchy."], ["clever", "The clever fox found the way out."],
-      ["honest", "Ben is honest and always tells the truth."], ["setting", "The setting of the story is a dark forest."], ["create", "We can create a new superhero."],
-      ["listened", "We listened to the story carefully."]
+      ["carried","She carried a heavy bag."],
+      ["studied","I studied English last night."],
+      ["grabbed","The boy grabbed the rope."],
+      ["whispered","\"Be quiet,\" whispered Mum."],
+      ["crunchy","The carrots are crunchy."],
+      ["clever","The clever fox found the way out."],
+      ["honest","Ben is honest and always tells the truth."],
+      ["setting","The setting of the story is a dark forest."],
+      ["create","We can create a new superhero."],
+      ["listened","We listened to the story carefully."]
     ],
     C: [
-      ["characters", "The characters in the story are brave."], ["colourful", "The parrot has colourful feathers."], ["chocolate", "I love chocolate cake."],
-      ["mushroom", "There is a mushroom in the soup."], ["detective", "The detective found the lost key."], ["community", "Our community has a big sports club."],
-      ["powerful", "The powerful lion can run very fast."], ["fearless", "The fearless girl climbed the tall tree."], ["magical", "The magical sword can light up the cave."],
-      ["volcano", "The volcano is a tall mountain."]
+      ["characters","The characters in the story are brave."],
+      ["colourful","The parrot has colourful feathers."],
+      ["chocolate","I love chocolate cake."],
+      ["mushroom","There is a mushroom in the soup."],
+      ["detective","The detective found the lost key."],
+      ["community","Our community has a big sports club."],
+      ["powerful","The powerful lion can run very fast."],
+      ["fearless","The fearless girl climbed the tall tree."],
+      ["magical","The magical sword can light up the cave."],
+      ["volcano","The volcano is a tall mountain."]
     ],
     D: [
-      ["intelligent", "Dolphins are intelligent animals."], ["athletic", "My sister is athletic and runs fast."], ["experiment", "We did a science experiment in class."],
-      ["satellite", "The satellite goes around the Earth."], ["telescope", "We looked at the moon through a telescope."], ["rainbow", "I saw a rainbow after the rain."],
-      ["mysterious", "The old house looks mysterious."], ["comfortable", "This chair is soft and comfortable."], ["neighbourhood", "There is a park in my neighbourhood."],
-      ["adventure", "We read an exciting adventure story."]
+      ["intelligent","Dolphins are intelligent animals."],
+      ["athletic","My sister is athletic and runs fast."],
+      ["experiment","We did a science experiment in class."],
+      ["satellite","The satellite goes around the Earth."],
+      ["telescope","We looked at the moon through a telescope."],
+      ["rainbow","I saw a rainbow after the rain."],
+      ["mysterious","The old house looks mysterious."],
+      ["comfortable","This chair is soft and comfortable."],
+      ["neighbourhood","There is a park in my neighbourhood."],
+      ["adventure","We read an exciting adventure story."]
     ],
     E: [
-      ["dilemma", "The hero has a dilemma and must choose."], ["enthusiasm", "The children sang with enthusiasm."], ["guidelines", "Follow the guidelines to draw the superhero."],
-      ["constellation", "We saw a constellation in the night sky."], ["ecological", "An ecological home uses solar panels."], ["nutritious", "Fruit and vegetables are nutritious."],
-      ["librarian", "The librarian gave me a new book."], ["skateboarding", "My brother likes skateboarding in the park."], ["snowboarding", "Snowboarding is a winter sport."],
-      ["granddaughter", "Grandpa reads stories to his granddaughter."]
+      ["dilemma","The hero has a dilemma and must choose."],
+      ["enthusiasm","The children sang with enthusiasm."],
+      ["guidelines","Follow the guidelines to draw the superhero."],
+      ["constellation","We saw a constellation in the night sky."],
+      ["ecological","An ecological home uses solar panels."],
+      ["nutritious","Fruit and vegetables are nutritious."],
+      ["librarian","The librarian gave me a new book."],
+      ["skateboarding","My brother likes skateboarding in the park."],
+      ["snowboarding","Snowboarding is a winter sport."],
+      ["granddaughter","Grandpa reads stories to his granddaughter."]
+    ],
+    F: [
+      ["roof","There is a bird on the roof of our house."],
+      ["mango","She ate a sweet yellow mango for dessert."],
+      ["desert","Camels can walk across the hot desert."],
+      ["cousin","My cousin comes to visit us every summer."],
+      ["surfing","He goes surfing on the big ocean waves."],
+      ["balcony","We sat on the balcony to watch the sunset."],
+      ["mountain","They climbed to the top of the tall mountain."],
+      ["daughter","The mother hugged her little daughter."],
+      ["solution","We found a clever solution to the puzzle."],
+      ["rainforest","Many colourful parrots live in the rainforest."]
+    ],
+    G: [
+      ["soil","Plant the flower in rich brown soil."],
+      ["river","A wide river flows through the valley."],
+      ["bricks","The builders used red bricks to make the wall."],
+      ["karate","My friend practises karate after school."],
+      ["explore","Let's explore the old forest trail together."],
+      ["chimney","White smoke rose from the tall chimney."],
+      ["discover","Scientists want to discover new planets."],
+      ["enormous","The blue whale is an enormous animal."],
+      ["basketball","We played a game of basketball at school."],
+      ["poisonous","Some bright frogs in the jungle are poisonous."]
+    ],
+    H: [
+      ["beach","The children built a sandcastle on the beach."],
+      ["uncle","My uncle taught me how to ride a bike."],
+      ["wooden","We walked across a small wooden bridge."],
+      ["papaya","Grandma sliced a ripe papaya for breakfast."],
+      ["leaflet","The guide handed us a colourful leaflet."],
+      ["yoghurt","I like strawberry yoghurt with fresh fruit."],
+      ["caretaker","The school caretaker unlocked the front gate."],
+      ["spacious","Their new living room is bright and spacious."],
+      ["recycling","Recycling plastic bottles helps our planet."],
+      ["environment","We should plant trees to protect the environment."]
+    ],
+    I: [
+      ["seeds","We planted sunflower seeds in the garden."],
+      ["rugby","The boys played a match of rugby on Saturday."],
+      ["sunset","The sky turned orange and pink at sunset."],
+      ["bridge","The train crossed the long stone bridge."],
+      ["charity","Our class raised money for a children's charity."],
+      ["campsite","We put up our tent at the campsite."],
+      ["continent","Asia is the largest continent on Earth."],
+      ["containers","Please put the food in clean plastic containers."],
+      ["machetes","The explorers used machetes to clear the jungle path."],
+      ["headteacher","The headteacher welcomed everyone at assembly."]
+    ],
+    J: [
+      ["torch","He used a torch to see inside the dark cave."],
+      ["forest","Deer and foxes live in the quiet forest."],
+      ["island","We took a boat to a small tropical island."],
+      ["vanilla","Vanilla ice cream is my favourite flavour."],
+      ["freezing","The winter wind was freezing cold."],
+      ["bungalow","My grandparents live in a cosy bungalow."],
+      ["lightning","Bright lightning flashed across the dark sky."],
+      ["dialogue","The two characters have a funny dialogue."],
+      ["appliances","Turn off kitchen appliances when you finish."],
+      ["spectacular","The fireworks over the river were spectacular."]
     ]
   };
   var NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-  var SET_IDS = ["A", "B", "C", "D", "E"];
+  var SET_IDS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
   var ALL = [];
   SET_IDS.forEach(function (s) {
     SETS[s].forEach(function (pair, i) {
@@ -320,6 +417,21 @@
     }
   }
 
+  /* ---------- word pictures ---------- */
+  function setPic(id, w) {
+    var img = $(id);
+    var src = w ? "img/" + w.word + ".webp" : null;
+    img.onerror = function () { img.hidden = true; };
+    if (src) {
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      img.alt = "";
+      img.hidden = false;
+    } else {
+      img.removeAttribute("src");
+      img.hidden = true;
+    }
+  }
+
   /* ---------- study ---------- */
   function hideInSentence(sentence, word) {
     return sentence.replace(new RegExp(word, "gi"), "______");
@@ -329,6 +441,7 @@
     $("studyTitle").textContent = "Study · " + setLabel();
     if (!w) return;
     $("studyCount").textContent = "Word " + (index + 1) + " of " + list.length + (pick === "tricky" ? " · from Set " + w.set : "");
+    setPic("studyPic", w);
     var bw = $("studyWord");
     if (showWord) { bw.textContent = w.word; bw.className = "bigword"; }
     else { bw.textContent = w.word.split("").map(function () { return "_"; }).join(" "); bw.className = "bigword hidden"; }
@@ -372,9 +485,11 @@
     $("practiceTitle").textContent = "Practice · " + setLabel();
     if (!w) {
       $("practiceCount").textContent = "";
+      setPic("practicePic", null);
       return;
     }
     $("practiceCount").textContent = "Word " + (index + 1) + " of " + list.length + (pick === "tricky" ? " · from Set " + w.set : "");
+    setPic("practicePic", w);
     $("practicePrev").disabled = index === 0;
     $("practiceNext").disabled = index >= list.length - 1;
     var correct = 0, done = 0;
