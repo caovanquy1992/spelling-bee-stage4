@@ -36,8 +36,6 @@
   button.set { font-size: 15px; padding: 8px 4px; min-height: 46px; white-space: nowrap; }
   button.set.on { background: #1F4E79; color: #fff; }
   button.tricky { grid-column: 1 / -1; font-size: 16px; }
-  .modes { display: flex; gap: 8px; margin-top: 10px; }
-  .modes button { flex: 1 1 50%; }
   .modes button.on { background: #1F4E79; color: #fff; }
   .hint { color: #555; font-size: 16px; margin: 10px 0 0; }
   .count { color: #555; font-size: 16px; margin: 0 0 6px; }
@@ -84,6 +82,82 @@
     border: 2px solid #D6E2EF; background: #F4F8FC;
   }
   [hidden] { display: none !important; }
+
+  /* ---------- mode bar: 4 modes ---------- */
+  .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .modes button { flex: none; width: 100%; min-width: 0; padding: 8px 6px; font-size: 17px; line-height: 1.2; white-space: nowrap; }
+  @media (min-width: 520px) {
+    .modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .modes button { font-size: 15px; padding: 8px 2px; }
+  }
+  @media (max-width: 350px) { .modes button { font-size: 15px; } }
+
+  /* ---------- Missing Letters & Letter Tiles ---------- */
+  .gameinstr { text-align: center; color: #555; font-size: 16px; margin: 0 0 8px; }
+  .lrow {
+    --n: 6; --gap: 6px; --bw: 42px; --bh: 54px; --fs: 28px;
+    display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: var(--gap); margin: 12px 0 6px;
+  }
+  .lrow.compact { --gap: 4px; --bw: 36px; --fs: 25px; }
+  .lrow.tight { --gap: 3px; --bw: 32px; --bh: 50px; --fs: 22px; }
+  .lbox {
+    width: var(--bw, 42px); height: var(--bh, 54px); flex: 0 1 var(--bw, 42px); min-width: 0; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: var(--fs, 28px); font-weight: 700; line-height: 1; text-transform: lowercase;
+  }
+  .lbox.given { border: 2px solid #D6E2EF; background: #F4F8FC; color: #1F4E79; }
+  input.lbox.blank {
+    width: var(--bw, 42px); min-height: var(--bh, 54px); height: var(--bh, 54px); padding: 0; text-align: center;
+    font: inherit; font-size: var(--fs, 28px); font-weight: 700; color: #222; background: #fff;
+    border: 3px solid #1F4E79; border-radius: 10px; caret-color: #1F4E79;
+    -webkit-appearance: none; appearance: none;
+  }
+  input.lbox.blank:focus { outline: none; box-shadow: 0 0 0 4px #CFE0F2; }
+  input.lbox.blank.hinted { background: #FFF6D8; border-color: #C99A1E; color: #7A5A00; }
+  .lbox.good, input.lbox.blank.good { border: 3px solid #1E7B34; background: #E6F4EA; color: #1E7B34; }
+  .lbox.bad, input.lbox.blank.bad { border: 3px solid #C0392B; background: #FBEAE7; color: #C0392B; }
+  .lbox.slot {
+    border: 2px dashed #9FB3C8; border-bottom: 4px solid #1F4E79; background: #fff; color: #1F4E79;
+    padding: 0; min-height: 54px;
+  }
+  .lbox.slot.filled { border-style: solid; border-width: 2px; border-bottom-width: 4px; background: #EAF2FB; cursor: pointer; }
+  .lbox.slot.good { border: 3px solid #1E7B34; background: #E6F4EA; color: #1E7B34; }
+  .lbox.slot.bad { border: 3px solid #C0392B; background: #FBEAE7; color: #C0392B; }
+  .tilebank {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 4px;
+    padding: 12px 8px; min-height: 78px; border-radius: 12px; background: #F4F8FC; border: 2px solid #E3EAF2;
+  }
+  button.tile {
+    width: 48px; height: 54px; min-height: 54px; padding: 0; flex: 0 0 auto;
+    font-size: 28px; font-weight: 700; line-height: 1; text-transform: lowercase;
+    background: #fff; border: 2px solid #1F4E79; border-bottom-width: 4px; border-radius: 10px;
+    box-shadow: 0 1px 0 rgba(31,78,121,.15);
+  }
+  button.tile:active { transform: translateY(1px); }
+  .tilebank .empty { color: #8A8A8A; font-size: 15px; align-self: center; }
+  .gamefb { text-align: center; min-height: 10px; }
+  .gamefb .feedback { margin-top: 8px; }
+  .answer-reveal {
+    text-align: center; font-size: 30px; font-weight: 700; color: #1F4E79; letter-spacing: 3px;
+    margin-top: 6px; word-break: break-word;
+  }
+  .answer-reveal small { display: block; font-size: 15px; font-weight: 600; color: #555; letter-spacing: 0; }
+  .gamescore { text-align: center; }
+  .summary { text-align: center; padding: 6px 0; }
+  .summary .sumscore { font-size: 52px; font-weight: 700; color: #1F4E79; line-height: 1.1; margin: 6px 0; }
+  .summary .summsg { font-size: 19px; margin: 0 0 8px; }
+  .summary .missed { font-size: 16px; color: #555; margin: 4px 0 6px; }
+  .summary .missed b { color: #C0392B; }
+  .row button.good-btn { background: #1E7B34; border-color: #1E7B34; color: #fff; }
+  @media (max-width: 380px) {
+    .lrow { --bw: 38px; --bh: 50px; --fs: 26px; }
+    .lrow.compact { --bw: 34px; }
+    .lrow.tight { --bw: 30px; }
+    input.lbox.blank { min-height: var(--bh, 50px); }
+    .lbox.slot { min-height: var(--bh, 50px); }
+    button.tile { width: 44px; height: 50px; min-height: 50px; font-size: 26px; }
+    .lrow { gap: 5px; }
+  }
 </style>
 </head>
 <body>
@@ -101,8 +175,10 @@
     <span class="label">Choose a set</span>
     <div class="sets" id="sets"></div>
     <div class="modes" id="modes">
-      <button type="button" data-mode="study">Study (Flashcards)</button>
-      <button type="button" data-mode="practice">Practice (Dictation)</button>
+      <button type="button" data-mode="study">Study</button>
+      <button type="button" data-mode="missing">Missing Letters</button>
+      <button type="button" data-mode="tiles">Letter Tiles</button>
+      <button type="button" data-mode="practice">Practice</button>
     </div>
     <p class="hint" id="modeHint"></p>
   </div>
@@ -160,6 +236,50 @@
     </div>
     <div class="score" id="score"></div>
     <p class="hint" id="finishMsg" hidden></p>
+  </div>
+
+  <div class="card" id="missingCard" hidden>
+    <div id="missingPlay">
+      <h2 id="missingTitle">Missing Letters</h2>
+      <p class="count" id="missingCount"></p>
+      <img class="wordpic" id="missingPic" alt="" hidden>
+      <button type="button" class="primary listen" id="missingListen">Listen</button>
+      <p class="gameinstr">Listen and look at the picture. Type the missing letters.</p>
+      <div class="lrow" id="missingRow" aria-label="Word with missing letters"></div>
+      <div class="row">
+        <button type="button" id="missingHint">Hint</button>
+        <button type="button" class="primary" id="missingCheck">Check</button>
+      </div>
+      <div class="gamefb" id="missingFeedback" aria-live="polite"></div>
+      <div class="row" id="missingAfter" hidden>
+        <button type="button" id="missingTry">Try Again</button>
+        <button type="button" class="primary" id="missingNext">Next</button>
+      </div>
+      <div class="score gamescore" id="missingScore"></div>
+    </div>
+    <div class="summary" id="missingSummary" hidden></div>
+  </div>
+
+  <div class="card" id="tilesCard" hidden>
+    <div id="tilesPlay">
+      <h2 id="tilesTitle">Letter Tiles</h2>
+      <p class="count" id="tilesCount"></p>
+      <img class="wordpic" id="tilesPic" alt="" hidden>
+      <button type="button" class="primary listen" id="tilesListen">Listen</button>
+      <p class="gameinstr">Listen and look at the picture. Tap the letters to spell the word.</p>
+      <div class="lrow" id="tilesSlots" aria-label="Answer"></div>
+      <div class="tilebank" id="tilesBank" aria-label="Letters"></div>
+      <div class="row">
+        <button type="button" id="tilesClear">Clear</button>
+        <button type="button" class="primary" id="tilesCheck">Check</button>
+      </div>
+      <div class="gamefb" id="tilesFeedback" aria-live="polite"></div>
+      <div class="row" id="tilesAfter" hidden>
+        <button type="button" class="primary" id="tilesNext">Next</button>
+      </div>
+      <div class="score gamescore" id="tilesScore"></div>
+    </div>
+    <div class="summary" id="tilesSummary" hidden></div>
   </div>
 
   <details id="keyBox">
@@ -592,6 +712,504 @@
     if (right && wasTricky) trickyAdvance(pf.innerHTML);
   }
 
+
+  /* ---------- Missing Letters & Letter Tiles: shared helpers ---------- */
+  var GAME_NAMES = { missing: "Missing Letters", tiles: "Letter Tiles" };
+  var games = {
+    missing: { keys: [], pos: 0, results: {}, finished: false, started: false, pick: null },
+    tiles: { keys: [], pos: 0, results: {}, finished: false, started: false, pick: null }
+  };
+  var pendingTrickyRemoval = {};
+
+  function listKeys() { return currentList().map(function (w) { return w.key; }); }
+  function sameKeys(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+  function startGame(g, force) {
+    var st = games[g];
+    var keys = listKeys();
+    if (!force && st.started && st.pick === pick && (sameKeys(st.keys, keys) || (pick === "tricky" && !st.finished && st.keys.length))) {
+      if (st.pos >= st.keys.length) st.pos = Math.max(0, st.keys.length - 1);
+      return;
+    }
+    st.keys = keys; st.pos = 0; st.results = {}; st.finished = false; st.started = true; st.pick = pick;
+    pendingTrickyRemoval[g] = null;
+    if (g === "missing") loadMissing(); else loadTiles();
+  }
+  function gameWord(g) {
+    var st = games[g];
+    return st.keys.length ? BY_KEY[st.keys[st.pos]] : null;
+  }
+  function gameScore(g) {
+    var st = games[g], right = 0, done = 0;
+    st.keys.forEach(function (k) {
+      if (st.results[k] !== undefined) { done++; if (st.results[k]) right++; }
+    });
+    return { right: right, done: done, total: st.keys.length };
+  }
+  function gameScoreText(g) {
+    var s = gameScore(g);
+    return "Score: " + s.right + " / " + s.total + " correct";
+  }
+  /* Wrong answers go to Tricky Words. A correct answer while practising Tricky Words
+     removes that word, but only when the student moves on, so the feedback stays on screen. */
+  function gameRecord(g, w, right) {
+    var st = games[g];
+    if (st.results[w.key] === undefined) st.results[w.key] = right;
+    if (!right) { addTricky(w.key); save(); pendingTrickyRemoval[g] = null; }
+    else if (pick === "tricky" && progress.tricky.indexOf(w.key) !== -1) { pendingTrickyRemoval[g] = w.key; }
+    renderSets();
+    renderKey();
+  }
+  function applyPendingRemoval(g) {
+    var k = pendingTrickyRemoval[g];
+    pendingTrickyRemoval[g] = null;
+    if (!k || pick !== "tricky") return;
+    progress.tricky = progress.tricky.filter(function (x) { return x !== k; });
+    save();
+  }
+  function gameNext(g) {
+    var st = games[g];
+    applyPendingRemoval(g);
+    if (st.pos >= st.keys.length - 1) {
+      st.finished = true;
+    } else {
+      st.pos++;
+      if (g === "missing") loadMissing(); else loadTiles();
+    }
+    render();
+  }
+  function switchMode(next) {
+    mode = next;
+    resetPractice();
+    render();
+    window.scrollTo(0, 0);
+  }
+  function renderSummary(g) {
+    var st = games[g];
+    var box = $(g + "Summary");
+    var s = gameScore(g);
+    var missed = st.keys.filter(function (k) { return st.results[k] === false; }).map(function (k) { return BY_KEY[k].word; });
+    var label = st.pick === "tricky" ? "Tricky Words" : "Set " + st.pick;
+    var msg = s.right === s.total && s.total ? "Perfect! Well done!" :
+      (s.right >= Math.ceil(s.total * 0.7) ? "Good job! Keep practising." : "Keep practising. You can do it!");
+    var other = g === "missing" ? "tiles" : "missing";
+    var html = '<h2>' + GAME_NAMES[g] + ' · ' + esc(label) + '</h2>' +
+      '<div class="sumscore">' + s.right + ' / ' + s.total + '</div>' +
+      '<p class="summsg">' + msg + '</p>' +
+      (missed.length ? '<p class="missed">Words to practise again: <b>' + missed.map(esc).join(", ") + '</b></p>' : "") +
+      '<div class="row"><button type="button" class="primary" data-sum="retry">Try this set again</button></div>' +
+      '<div class="row"><button type="button" data-sum="' + other + '">' + GAME_NAMES[other] + '</button>' +
+      '<button type="button" data-sum="practice">Practice</button></div>' +
+      '<div class="row"><button type="button" data-sum="sets">Choose another set</button></div>';
+    box.innerHTML = html;
+    var btns = box.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.onclick = function () {
+          var a = b.getAttribute("data-sum");
+          if (a === "retry") { startGame(g, true); render(); return; }
+          if (a === "sets") {
+            startGame(g, true);
+            render();
+            var top = $("sets").getBoundingClientRect().top + window.pageYOffset - 12;
+            window.scrollTo(0, Math.max(0, top));
+            return;
+          }
+          startGame(g, true);
+          switchMode(a);
+        };
+      })(btns[i]);
+    }
+  }
+  function renderGameShell(g) {
+    var st = games[g];
+    $(g + "Play").hidden = st.finished;
+    $(g + "Summary").hidden = !st.finished;
+    if (st.finished) { renderSummary(g); return false; }
+    return true;
+  }
+  function gameCountText(g, w) {
+    var st = games[g];
+    return (st.pos + 1) + " / " + st.keys.length + (st.pick === "tricky" ? " · from Set " + w.set : "");
+  }
+
+  /* ---------- Missing Letters ---------- */
+  var DIGRAPHS = ["ph", "ch", "sh", "th", "qu", "oo", "ea", "ou", "ie", "ei", "ck"];
+  var miss = { key: null, blanks: [], hinted: {}, checked: false, right: false, inputs: {} };
+
+  function blankCount(len) {
+    if (len <= 3) return 1;
+    if (len <= 5) return 2;
+    if (len <= 8) return 3;
+    return 4;
+  }
+  function chooseBlanks(word) {
+    var n = word.length;
+    var count = Math.min(blankCount(n), n - 1);
+    var cand = [];
+    for (var i = 0; i < n; i++) {
+      if (i === 0 && n <= 5) continue;
+      var c = word.charAt(i);
+      var score = 0;
+      if ("aeiou".indexOf(c) !== -1) score += 2;
+      if ((i > 0 && word.charAt(i - 1) === c) || (i < n - 1 && word.charAt(i + 1) === c)) score += 3;
+      for (var d = 0; d < DIGRAPHS.length; d++) {
+        var g = DIGRAPHS[d];
+        if (word.substr(i, 2) === g || (i > 0 && word.substr(i - 1, 2) === g)) { score += 3; break; }
+      }
+      cand.push({ i: i, score: score });
+    }
+    /* highest priority first; ties go to the later letter */
+    cand.sort(function (a, b) { return b.score - a.score || b.i - a.i; });
+    var picked = [];
+    function spread(minGap) {
+      for (var k = 0; k < cand.length && picked.length < count; k++) {
+        var idx = cand[k].i;
+        if (picked.indexOf(idx) !== -1) continue;
+        var ok = picked.every(function (p) { return Math.abs(p - idx) >= minGap; });
+        if (ok) picked.push(idx);
+      }
+    }
+    spread(2);
+    spread(1);
+    return picked.sort(function (a, b) { return a - b; });
+  }
+  function loadMissing() {
+    var w = gameWord("missing");
+    miss = { key: w ? w.key : null, blanks: w ? chooseBlanks(w.word) : [], hinted: {}, checked: false, right: false, inputs: {} };
+  }
+  function missingBlankInputs() {
+    return miss.blanks.map(function (i) { return miss.inputs[i]; }).filter(Boolean);
+  }
+  function focusBlank(pos) {
+    var ins = missingBlankInputs();
+    if (pos < 0 || pos >= ins.length) return;
+    try { ins[pos].focus({ preventScroll: true }); } catch (e) { ins[pos].focus(); }
+    try { ins[pos].select(); } catch (e) { /* ignore */ }
+  }
+  function buildMissingRow(w) {
+    var row = $("missingRow");
+    row.className = "lrow" + (w.word.length >= 10 ? " tight" : w.word.length >= 8 ? " compact" : "");
+    row.innerHTML = "";
+    miss.inputs = {};
+    for (var i = 0; i < w.word.length; i++) {
+      if (miss.blanks.indexOf(i) === -1) {
+        var g = document.createElement("span");
+        g.className = "lbox given";
+        g.textContent = w.word.charAt(i);
+        row.appendChild(g);
+      } else {
+        var inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "lbox blank";
+        inp.maxLength = 1;
+        inp.setAttribute("autocomplete", "off");
+        inp.setAttribute("autocorrect", "off");
+        inp.setAttribute("autocapitalize", "none");
+        inp.setAttribute("spellcheck", "false");
+        inp.setAttribute("inputmode", "text");
+        inp.setAttribute("aria-label", "Missing letter " + (i + 1));
+        inp.setAttribute("data-pos", String(i));
+        if (miss.hinted[i]) { inp.value = w.word.charAt(i); inp.className += " hinted"; }
+        row.appendChild(inp);
+        miss.inputs[i] = inp;
+        bindBlank(inp);
+      }
+    }
+  }
+  function bindBlank(inp) {
+    inp.addEventListener("input", function () {
+      if (miss.checked) return;
+      var v = inp.value.toLowerCase().replace(/[^a-z]/g, "");
+      inp.value = v.slice(-1);
+      inp.classList.remove("hinted");
+      var ins = missingBlankInputs();
+      var at = ins.indexOf(inp);
+      if (inp.value) {
+        /* next empty blank, else next blank */
+        var next = -1;
+        for (var k = at + 1; k < ins.length; k++) if (!ins[k].value) { next = k; break; }
+        if (next === -1 && at + 1 < ins.length) next = at + 1;
+        if (next !== -1) focusBlank(next);
+      }
+      if ($("missingFeedback").textContent.indexOf("Fill in") !== -1) $("missingFeedback").innerHTML = "";
+    });
+    inp.addEventListener("keydown", function (e) {
+      if (miss.checked) { if (e.key === "Enter") { e.preventDefault(); } return; }
+      var ins = missingBlankInputs();
+      var at = ins.indexOf(inp);
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (inp.value) { inp.value = ""; inp.classList.remove("hinted"); }
+        else if (at > 0) { ins[at - 1].value = ""; ins[at - 1].classList.remove("hinted"); focusBlank(at - 1); }
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault(); focusBlank(at - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault(); focusBlank(at + 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault(); checkMissing();
+      }
+    });
+    inp.addEventListener("focus", function () { try { inp.select(); } catch (e) { /* ignore */ } });
+  }
+  function renderMissing() {
+    var st = games.missing;
+    if (!renderGameShell("missing")) return;
+    var w = gameWord("missing");
+    $("missingTitle").textContent = "Missing Letters · " + (st.pick === "tricky" ? "Tricky Words" : "Set " + st.pick);
+    if (!w) { $("missingCount").textContent = ""; setPic("missingPic", null); return; }
+    if (miss.key !== w.key) loadMissing();
+    $("missingCount").textContent = gameCountText("missing", w);
+    setPic("missingPic", w);
+    buildMissingRow(w);
+    if (miss.checked) showMissingResult(w, false);
+    else {
+      $("missingFeedback").innerHTML = "";
+      $("missingAfter").hidden = true;
+      $("missingHint").disabled = false;
+      $("missingCheck").disabled = false;
+    }
+    $("missingScore").textContent = gameScoreText("missing");
+  }
+  function showMissingResult(w, focusNext) {
+    miss.blanks.forEach(function (i) {
+      var inp = miss.inputs[i];
+      if (!inp) return;
+      inp.disabled = true;
+      inp.classList.remove("hinted");
+      inp.classList.add(inp.value.toLowerCase() === w.word.charAt(i) ? "good" : "bad");
+    });
+    var fb = $("missingFeedback");
+    if (miss.right) {
+      fb.innerHTML = '<div class="feedback ok">Correct! Well done.</div>';
+    } else {
+      fb.innerHTML = '<div class="feedback bad">Not quite. Try again!</div>' +
+        '<div class="answer-reveal"><small>Correct spelling:</small>' + esc(w.word) + '</div>' +
+        '<div class="small">This word is in Tricky Words.</div>';
+    }
+    $("missingAfter").hidden = false;
+    $("missingTry").hidden = miss.right;
+    $("missingHint").disabled = true;
+    $("missingCheck").disabled = true;
+    var st = games.missing;
+    $("missingNext").textContent = st.pos >= st.keys.length - 1 ? "See score" : "Next";
+    if (focusNext) { try { $("missingNext").focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function checkMissing() {
+    var w = gameWord("missing");
+    if (!w || miss.checked) return;
+    var ins = missingBlankInputs();
+    var empty = ins.filter(function (x) { return !x.value; });
+    if (empty.length) {
+      $("missingFeedback").innerHTML = '<div class="small">Fill in all the missing letters first.</div>';
+      try { empty[0].focus({ preventScroll: true }); } catch (e) { empty[0].focus(); }
+      return;
+    }
+    var right = miss.blanks.every(function (i) { return miss.inputs[i].value.toLowerCase() === w.word.charAt(i); });
+    miss.checked = true;
+    miss.right = right;
+    gameRecord("missing", w, right);
+    showMissingResult(w, true);
+    $("missingScore").textContent = gameScoreText("missing");
+  }
+  function hintMissing() {
+    var w = gameWord("missing");
+    if (!w || miss.checked) return;
+    var ins = missingBlankInputs();
+    var target = null;
+    for (var k = 0; k < ins.length; k++) {
+      var i = Number(ins[k].getAttribute("data-pos"));
+      if (!ins[k].value || ins[k].value.toLowerCase() !== w.word.charAt(i)) { target = ins[k]; break; }
+    }
+    if (!target) return;
+    var pos = Number(target.getAttribute("data-pos"));
+    target.value = w.word.charAt(pos);
+    target.classList.add("hinted");
+    $("missingFeedback").innerHTML = "";
+    miss.hinted[pos] = true;
+    var nextEmpty = -1;
+    for (var j = 0; j < ins.length; j++) if (!ins[j].value) { nextEmpty = j; break; }
+    if (nextEmpty !== -1) focusBlank(nextEmpty);
+  }
+  function tryAgainMissing() {
+    var w = gameWord("missing");
+    if (!w) return;
+    miss.checked = false;
+    miss.right = false;
+    miss.hinted = {};
+    renderMissing();
+    focusBlank(0);
+  }
+
+  /* ---------- Letter Tiles ---------- */
+  var tiles = { key: null, bank: [], slots: [], checked: false, right: false };
+
+  function shuffleArr(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function loadTiles() {
+    var w = gameWord("tiles");
+    tiles = { key: w ? w.key : null, bank: [], slots: [], checked: false, right: false };
+    if (!w) return;
+    var letters = w.word.split("");
+    var order = letters.map(function (ch, i) { return { id: i, letter: ch, used: false }; });
+    var tries = 0;
+    do { shuffleArr(order); tries++; } while (tries < 20 && order.map(function (t) { return t.letter; }).join("") === w.word && w.word.length > 1 &&
+      w.word.split("").some(function (c) { return c !== w.word.charAt(0); }));
+    tiles.bank = order;
+    tiles.slots = letters.map(function () { return null; });
+  }
+  function tileById(id) {
+    for (var i = 0; i < tiles.bank.length; i++) if (tiles.bank[i].id === id) return tiles.bank[i];
+    return null;
+  }
+  function drawTiles(w) {
+    var slots = $("tilesSlots");
+    slots.className = "lrow" + (w.word.length >= 10 ? " tight" : w.word.length >= 8 ? " compact" : "");
+    slots.innerHTML = "";
+    tiles.slots.forEach(function (id, s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var t = id === null ? null : tileById(id);
+      b.className = "lbox slot" + (t ? " filled" : "");
+      b.textContent = t ? t.letter : "";
+      b.setAttribute("data-slot", String(s));
+      b.setAttribute("aria-label", t ? "Letter " + t.letter + ", tap to remove" : "Empty space " + (s + 1));
+      if (tiles.checked) {
+        b.disabled = true;
+        if (t) b.classList.add(t.letter === w.word.charAt(s) ? "good" : "bad");
+        else b.classList.add("bad");
+      } else if (!t) {
+        b.disabled = true;
+      } else {
+        b.onclick = function () { removeSlot(s); };
+      }
+      slots.appendChild(b);
+    });
+    var bank = $("tilesBank");
+    bank.innerHTML = "";
+    bank.hidden = tiles.checked;
+    var left = 0;
+    tiles.bank.forEach(function (t) {
+      if (t.used) return;
+      left++;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tile";
+      b.textContent = t.letter;
+      b.setAttribute("data-tile", String(t.id));
+      b.setAttribute("aria-label", "Letter " + t.letter);
+      if (tiles.checked) b.disabled = true;
+      else b.onclick = function () { placeTile(t.id); };
+      bank.appendChild(b);
+    });
+    if (!left) {
+      var e = document.createElement("span");
+      e.className = "empty";
+      e.textContent = tiles.checked ? "" : "All letters used. Press Check.";
+      bank.appendChild(e);
+    }
+  }
+  function placeTile(id) {
+    if (tiles.checked) return;
+    var t = tileById(id);
+    if (!t || t.used) return;
+    var open = tiles.slots.indexOf(null);
+    if (open === -1) return;
+    t.used = true;
+    tiles.slots[open] = id;
+    $("tilesFeedback").innerHTML = "";
+    drawTiles(gameWord("tiles"));
+  }
+  function removeSlot(s) {
+    if (tiles.checked) return;
+    var id = tiles.slots[s];
+    if (id === null) return;
+    tileById(id).used = false;
+    tiles.slots[s] = null;
+    $("tilesFeedback").innerHTML = "";
+    drawTiles(gameWord("tiles"));
+  }
+  function removeLastTile() {
+    for (var s = tiles.slots.length - 1; s >= 0; s--) {
+      if (tiles.slots[s] !== null) { removeSlot(s); return; }
+    }
+  }
+  function clearTiles() {
+    if (tiles.checked) return;
+    tiles.bank.forEach(function (t) { t.used = false; });
+    tiles.slots = tiles.slots.map(function () { return null; });
+    $("tilesFeedback").innerHTML = "";
+    drawTiles(gameWord("tiles"));
+  }
+  function tilesAnswer() {
+    return tiles.slots.map(function (id) { return id === null ? "" : tileById(id).letter; }).join("");
+  }
+  function checkTiles() {
+    var w = gameWord("tiles");
+    if (!w || tiles.checked) return;
+    if (tiles.slots.indexOf(null) !== -1) {
+      $("tilesFeedback").innerHTML = '<div class="small">Use all the letters first.</div>';
+      return;
+    }
+    var right = tilesAnswer() === w.word;
+    tiles.checked = true;
+    tiles.right = right;
+    gameRecord("tiles", w, right);
+    renderTiles();
+    try { $("tilesNext").focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
+  function renderTiles() {
+    var st = games.tiles;
+    if (!renderGameShell("tiles")) return;
+    var w = gameWord("tiles");
+    $("tilesTitle").textContent = "Letter Tiles · " + (st.pick === "tricky" ? "Tricky Words" : "Set " + st.pick);
+    if (!w) { $("tilesCount").textContent = ""; setPic("tilesPic", null); return; }
+    if (tiles.key !== w.key) loadTiles();
+    $("tilesCount").textContent = gameCountText("tiles", w);
+    setPic("tilesPic", w);
+    drawTiles(w);
+    $("tilesClear").disabled = tiles.checked;
+    $("tilesCheck").disabled = tiles.checked;
+    var fb = $("tilesFeedback");
+    if (tiles.checked) {
+      if (tiles.right) fb.innerHTML = '<div class="feedback ok">Correct! Well done.</div>';
+      else fb.innerHTML = '<div class="feedback bad">Not quite. Look at the letters.</div>' +
+        '<div class="answer-reveal"><small>Correct spelling:</small>' + esc(w.word) + '</div>' +
+        '<div class="small">This word is in Tricky Words.</div>';
+      $("tilesAfter").hidden = false;
+      $("tilesNext").textContent = st.pos >= st.keys.length - 1 ? "See score" : "Next";
+    } else {
+      if (fb.textContent.indexOf("Use all") === -1) fb.innerHTML = "";
+      $("tilesAfter").hidden = true;
+    }
+    $("tilesScore").textContent = gameScoreText("tiles");
+  }
+  document.addEventListener("keydown", function (e) {
+    if (mode !== "tiles" || games.tiles.finished || tiles.checked) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "Backspace") { e.preventDefault(); removeLastTile(); return; }
+    if (e.key === "Enter") {
+      if (tag === "BUTTON" && e.target.id !== "tilesCheck") return;
+      e.preventDefault(); checkTiles(); return;
+    }
+    if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key)) {
+      var ch = e.key.toLowerCase();
+      for (var i = 0; i < tiles.bank.length; i++) {
+        if (!tiles.bank[i].used && tiles.bank[i].letter === ch) { e.preventDefault(); placeTile(tiles.bank[i].id); return; }
+      }
+    }
+  });
+
   /* ---------- answer key ---------- */
   function renderKey() {
     var body = $("keyBody");
@@ -622,12 +1240,20 @@
       modeButtons[i].className = on ? "on" : "";
       modeButtons[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    $("modeHint").textContent = mode === "study"
-      ? "Look at the word, listen, say it, then hide it and try to spell it."
-      : "Listen, then type the word or write it on paper. Words you miss go to Tricky Words.";
+    var hints = {
+      study: "Look at the word, listen, say it, then hide it and try to spell it.",
+      missing: "Listen, then type the missing letters. Words you miss go to Tricky Words.",
+      tiles: "Listen, then tap the letter tiles to spell the word. Words you miss go to Tricky Words.",
+      practice: "Listen, then type the word or write it on paper. Words you miss go to Tricky Words."
+    };
+    $("modeHint").textContent = hints[mode] || hints.study;
     $("studyCard").hidden = mode !== "study";
     $("practiceCard").hidden = mode !== "practice";
+    $("missingCard").hidden = mode !== "missing";
+    $("tilesCard").hidden = mode !== "tiles";
     if (mode === "study") renderStudy(list);
+    else if (mode === "missing") { startGame("missing"); renderMissing(); }
+    else if (mode === "tiles") { startGame("tiles"); renderTiles(); }
     else renderPractice(list);
     renderKey();
   }
@@ -649,6 +1275,15 @@
     })(modeButtons[m]);
   }
   $("studyListen").onclick = function () { playWord(currentList()[index]); };
+  $("missingListen").onclick = function () { playWord(gameWord("missing")); };
+  $("tilesListen").onclick = function () { playWord(gameWord("tiles")); };
+  $("missingCheck").onclick = checkMissing;
+  $("missingHint").onclick = hintMissing;
+  $("missingTry").onclick = tryAgainMissing;
+  $("missingNext").onclick = function () { gameNext("missing"); };
+  $("tilesCheck").onclick = checkTiles;
+  $("tilesClear").onclick = clearTiles;
+  $("tilesNext").onclick = function () { gameNext("tiles"); };
   $("practiceListen").onclick = function () { playWord(currentList()[index]); };
   $("toggleWord").onclick = function () { showWord = !showWord; render(); };
   $("studyPrev").onclick = function () { move(-1); };
@@ -677,12 +1312,14 @@
     progress = { results: {}, tricky: [] };
     save();
     pick = "A"; index = 0;
+    games.missing.started = false;
+    games.tiles.started = false;
     resetPractice();
     render();
   };
 
   render();
-  window.SB_APP = { ALL: ALL };
+  window.SB_APP = { ALL: ALL, chooseBlanks: chooseBlanks };
 })();
 </script>
 </body>
